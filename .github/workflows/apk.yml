@@ -2,6 +2,7 @@ name: APK yigish
 on:
   push:
     branches: [main]
+    paths-ignore: ["*.md"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -44,6 +45,14 @@ jobs:
           godot --headless --import
           godot --headless --quit-after 200 2>&1 | tee run.log
           ! grep -E "SCRIPT ERROR|Parse Error" run.log
+      - name: Suratga olish
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers >/dev/null
+          mkdir -p shots
+          SHOT=$PWD/shots timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 2>&1 | tee shot.log || true
+          cp shot.log shots/
+          cd shots && git init -q -b shots && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm shots
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} shots
       - name: APK yigish
         run: |
           mkdir -p build
