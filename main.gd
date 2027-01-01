@@ -209,13 +209,11 @@ func _bounds(node: Node, xf := Transform3D()) -> AABB:
 # Modelni o'rtaga, oldini +Z ga qaratib beradi
 func _car_model() -> Node3D:
 	var model: Node3D = CAR.instantiate()
-	var front := _bounds(model.find_child("WheelFrontL", true, false))
-	var rear := _bounds(model.find_child("WheelRearL", true, false))
 	var holder := Node3D.new()
 	var turn := Node3D.new()
 	var all := _bounds(model)
 	var s := 4.6 / maxf(all.size.x, all.size.z)
-	turn.rotation.y = 0.0 if front.get_center().z > rear.get_center().z else PI
+	# modelning oldi allaqachon +Z tomonda
 	turn.scale = Vector3.ONE * s
 	model.position -= Vector3(all.get_center().x, all.position.y, all.get_center().z)
 	turn.add_child(model)
@@ -244,13 +242,15 @@ func _make_car() -> void:
 			xf = p.transform * xf
 			p = p.get_parent()
 		var full := xf * node.transform
-		var box := _bounds(node, xf)
-		wheels[n] = [node, full, box]
+		# o'lcham g'ildirakning o'z o'qlarida o'lchanadi (burilgani hisobga kirmaydi)
+		var local := _bounds(node, node.transform.affine_inverse())
+		var k := full.basis.get_scale().x
+		var radius := maxf(local.size.y, local.size.z) / 2.0 * k
+		wheels[n] = [node, full, full * local.get_center(), radius]
 	for n in wheels:
 		var node: Node3D = wheels[n][0]
-		var box: AABB = wheels[n][2]
-		var c := box.get_center()
-		var radius := box.size.y / 2.0
+		var c: Vector3 = wheels[n][2]
+		var radius: float = wheels[n][3]
 		var wheel := VehicleWheel3D.new()
 		wheel.wheel_radius = radius
 		wheel.wheel_rest_length = 0.12
@@ -270,6 +270,8 @@ func _make_car() -> void:
 		car.add_child(wheel)
 	car.add_child(model)
 	add_child(car)
+	for n in wheels:
+		print("WHEEL ", n, " ", wheels[n][2], " r=", wheels[n][3])
 	# salon kamerasi rul o'rniga qarab joylashadi
 	var rul: Node3D = model.find_child("InteriorSteeringWheel01", true, false)
 	if rul:
