@@ -49,6 +49,8 @@ var car: VehicleBody3D
 var body_paint: Array[BaseMaterial3D] = []
 var cam: Camera3D
 var cam_mode := 0
+var eye := Vector3(0.36, 1.18, 0.0)
+var glass: Array[Node] = []
 var snow: CPUParticles3D
 var spray: CPUParticles3D
 var headlight: SpotLight3D
@@ -268,6 +270,17 @@ func _make_car() -> void:
 		car.add_child(wheel)
 	car.add_child(model)
 	add_child(car)
+	# salon kamerasi rul o'rniga qarab joylashadi
+	var rul: Node3D = model.find_child("InteriorSteeringWheel01", true, false)
+	if rul:
+		var xf := Transform3D()
+		var n: Node = rul.get_parent()
+		while n != car:
+			xf = n.transform * xf
+			n = n.get_parent()
+		var c := _bounds(rul, xf).get_center()
+		eye = Vector3(c.x, c.y + 0.27, c.z - 0.42)
+	glass = model.find_children("*Window*", "", true, false) + model.find_children("BodyWindshield", "", true, false) + model.find_children("BodyRearwindow", "", true, false)
 	for mi in car.find_children("*", "MeshInstance3D", true, false):
 		for i in mi.mesh.get_surface_count():
 			var m: Material = mi.mesh.surface_get_material(i)
@@ -527,8 +540,8 @@ func _process(delta: float) -> void:
 		cam.look_at(p + fwd * 3.0 + Vector3(0, 0.9, 0))
 	elif cam_mode == 1:
 		cam.fov = 68.0
-		cam.position = b * Vector3(0.36, 1.18, 0.28)
-		cam.look_at(b * Vector3(0.36, 1.02, 5.0))
+		cam.position = b * eye
+		cam.look_at(b * (eye + Vector3(0, -0.22, 4.0)))
 	elif cam_mode == 2:
 		cam.position = b * Vector3(0, 1.35, 0.9)
 		cam.look_at(b * Vector3(0, 0.9, 8.0))
@@ -537,6 +550,8 @@ func _process(delta: float) -> void:
 		cam.position = p + Vector3(sin(a) * 7.0, 1.6 + sin(a * 0.7), cos(a) * 7.0)
 		cam.look_at(p + Vector3(0, 0.8, 0))
 	cam.near = 0.08 if cam_mode == 1 else 0.3
+	for n in glass:
+		n.visible = not (playing and cam_mode == 1)
 	snow.position = cam.position + Vector3(0, 7, 0) - cam.global_transform.basis.z * 12.0
 	blink_t += delta
 	var on := fmod(blink_t, 0.8) < 0.4
