@@ -214,7 +214,7 @@ func build() -> void:
 					var off: Vector3 = basis * Vector3(side * (ROAD / 2.0 + 0.5), 0, 0)
 					var along: Vector3 = basis * Vector3(0, 0, d)
 					var base := along + Vector3(at.x if axis == 0 else 0.0, 0, at.z if axis == 1 else 0.0)
-					_add(bank, Transform3D(basis.scaled_local(Vector3(rng.randf_range(0.5, 0.9), rng.randf_range(0.18, 0.35), 2.6)), base + off))
+					_add(bank, Transform3D(basis * Basis.from_scale(Vector3(rng.randf_range(0.5, 0.9), rng.randf_range(0.18, 0.35), 2.6)), base + off))
 					if int(roundf(d)) % 24 == 0:
 						_add(pole, Transform3D(basis, base + off * 1.15 + Vector3(0, 3.5, 0)))
 						_add(arm, Transform3D(basis, base + off * 0.95 + Vector3(0, 7.0, 0)))
