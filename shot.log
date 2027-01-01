@@ -1,0 +1,9 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+
+WHEEL WheelFrontL (1.03668, 0.573295, 1.31745) r=0.40538063401687
+WHEEL WheelFrontR (-1.0276, 0.573295, 1.31367) r=0.40538063401687
+WHEEL WheelRearL (1.044943, 0.573295, -1.638967) r=0.40538079132526
+WHEEL WheelRearR (-1.033501, 0.573295, -1.638967) r=0.40538072840191
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2378)
