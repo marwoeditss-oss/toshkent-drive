@@ -42,7 +42,7 @@ const T := {
 }
 
 var cfg := {"lang": 0, "gfx": 1, "fps": 60, "showfps": true, "weather": 0, "volume": true, "mode": 0, "color": 0, "money": 0, "rating": 5.0}
-var world: Node3D
+var world: World
 var env: Environment
 var sun: DirectionalLight3D
 var car: VehicleBody3D
