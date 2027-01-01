@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -51,3 +53,8 @@ jobs:
         with:
           name: toshkent-drive-apk
           path: build/toshkent-drive.apk
+      - name: Release'ga qo'yish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1-${{ github.run_number }} build/toshkent-drive.apk --title "Toshkent Drive sinov ${{ github.run_number }}" --notes "Sinov versiyasi" --latest
