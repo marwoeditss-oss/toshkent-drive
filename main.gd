@@ -315,7 +315,7 @@ func _make_car() -> void:
 	car.add_child(headlight)
 	snow = _particles(500, 4.0, Vector3(25, 1, 25), Vector2(0.05, 0.05), Color(1, 1, 1, 0.8))
 	add_child(snow)
-	spray = _particles(120, 0.7, Vector3(0.9, 0.05, 0.1), Vector2(0.35, 0.35), Color(0.8, 0.82, 0.9, 0.08))
+	spray = _particles(90, 0.5, Vector3(0.9, 0.05, 0.1), Vector2(0.14, 0.14), Color(0.8, 0.82, 0.9, 0.12))
 	spray.position = Vector3(0, 0.25, -2.2)
 	spray.direction = Vector3(0, 0.4, -1)
 	spray.initial_velocity_min = 2.0
@@ -523,12 +523,12 @@ func _process(delta: float) -> void:
 		cam.position = p + Vector3(sin(a + 2.4) * 6.5, 1.8, cos(a + 2.4) * 6.5)
 		cam.look_at(p + Vector3(0, 0.8, 0))
 	elif cam_mode == 0:
-		cam.position = cam.position.lerp(p - fwd * 7.0 + Vector3(0, 2.5, 0), 1.0 - exp(-8.0 * delta))
+		cam.position = cam.position.lerp(p - fwd * 5.8 + Vector3(0, 2.1, 0), 1.0 - exp(-8.0 * delta))
 		cam.look_at(p + fwd * 3.0 + Vector3(0, 0.9, 0))
 	elif cam_mode == 1:
-		cam.fov = 70.0
-		cam.position = b * Vector3(0.4, 1.17, -0.15)
-		cam.look_at(b * Vector3(0.4, 1.0, 5.0))
+		cam.fov = 68.0
+		cam.position = b * Vector3(0.36, 1.18, 0.28)
+		cam.look_at(b * Vector3(0.36, 1.02, 5.0))
 	elif cam_mode == 2:
 		cam.position = b * Vector3(0, 1.35, 0.9)
 		cam.look_at(b * Vector3(0, 0.9, 8.0))
@@ -674,8 +674,10 @@ func _start() -> void:
 	info = _label(hud, 34, Control.PRESET_TOP_LEFT, 250, 20, 500)
 	info.offset_bottom = 180
 	fps_label = _label(hud, 20, Control.PRESET_TOP_LEFT, 30, 245, 160)
-	msg = _label(hud, 24, Control.PRESET_CENTER_TOP, -350, 180, 700)
+	msg = _label(hud, 22, Control.PRESET_CENTER_BOTTOM, -250, -50, 500)
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	msg.autowrap_mode = TextServer.AUTOWRAP_WORD
+	msg.offset_top = -90
 	toast = _label(hud, 34, Control.PRESET_CENTER_TOP, -450, 230, 900)
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast.visible = false

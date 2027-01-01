@@ -139,11 +139,12 @@ func build() -> void:
 	asphalt.roughness_texture = _noise(0.012, false, wet)
 	asphalt.normal_enabled = true
 	asphalt.normal_texture = _noise(0.12, true)
-	asphalt.normal_scale = 0.18
+	asphalt.normal_scale = 0.04
 	_tri(asphalt, 12.0)
 	ground_mat = mat(Color(0.82, 0.85, 0.92), 0.85)
 	ground_mat.normal_enabled = true
 	ground_mat.normal_texture = _noise(0.03, true)
+	ground_mat.normal_scale = 0.35
 	_tri(ground_mat, 9.0)
 	box(Vector3(size, 1, size), Vector3(0, -0.5, 0), ground_mat, true)
 
@@ -167,7 +168,9 @@ func build() -> void:
 		_facade(Color(0.42, 0.2, 0.14), Color(0.15, 0.17, 0.2)),
 		_facade(Color(0.1, 0.22, 0.2), Color(0.2, 0.45, 0.4))]
 	var snowcap := mat(Color(0.88, 0.9, 0.95), 0.9)
-	var shop := mat(Color(1.0, 0.72, 0.42), 0.4, 0.0, 1.6)
+	var shop := _facade(Color(0.06, 0.06, 0.07), Color(0.42, 0.3, 0.2))
+	shop.uv1_scale = Vector3.ONE / 12.0
+	walls.append(shop)
 	var pine := _pine()
 	var pole := _cyl(0.08, 0.12, 7.0, 8)
 	pole.material = mat(Color(0.08, 0.09, 0.1), 0.4, 0.7)
@@ -233,7 +236,7 @@ func build() -> void:
 					var h := rng.randf_range(48, 80) if tall else rng.randf_range(14, 32)
 					var w := rng.randf_range(13, 17)
 					var c := Vector3((x + 0.5) * BLOCK + ox, 0, (z + 0.5) * BLOCK + oz)
-					var m := walls[rng.randi() % walls.size()]
+					var m := walls[rng.randi() % 5]
 					box(Vector3(w, h, w), c + Vector3(0, h / 2.0, 0), m, true)
 					box(Vector3(w + 0.6, 0.5, w + 0.6), c + Vector3(0, h + 0.25, 0), snowcap)
 					box(Vector3(w + 0.1, 2.6, w + 0.1), c + Vector3(0, 1.5, 0), shop)
